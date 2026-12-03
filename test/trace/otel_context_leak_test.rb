@@ -15,6 +15,20 @@ class OtelContextLeakTest < Minitest::Test
   # -----------------------------------------------------------------------
 
   def setup
+    # Other test classes (e.g. redis, sidekiq, mongo) enable allow_exit_as_root
+    # or leave a span / OTel context behind. `tracing?` is true when any of those
+    # leak, so start from a known-clean state regardless of test ordering.
+    # The previous config values are saved here and reinstated in teardown.
+    @prev_allow_exit_as_root = ::Instana.config[:allow_exit_as_root]
+    @prev_tracing_enabled = ::Instana.config[:tracing][:enabled]
+
+    OpenTelemetry::Context.clear
+    ::Instana.tracer.clear!
+    ::Instana.config[:allow_exit_as_root] = false
+    ::Instana.config[:tracing][:enabled] = true
+    Instana.agent.define_singleton_method(:ready?) { true }
+    clear_all!
+
     @rack_app = Rack::Builder.new do
       use Instana::Rack
       run ->(_env) { [200, { 'content-type' => 'text/plain' }, ['ok']] }
@@ -30,7 +44,8 @@ class OtelContextLeakTest < Minitest::Test
 
     ::Instana.tracer.clear!
     Instana.agent.define_singleton_method(:ready?) { true }
-    ::Instana.config[:allow_exit_as_root] = false
+    ::Instana.config[:allow_exit_as_root] = @prev_allow_exit_as_root
+    ::Instana.config[:tracing][:enabled] = @prev_tracing_enabled
     clear_all!
   end
 
@@ -142,6 +157,9 @@ class OtelContextLeakTest < Minitest::Test
   # -----------------------------------------------------------------------
 
   def test_net_http_skips_instrumentation_when_not_tracing_and_exit_as_root_is_off
+    ::Instana.config[:allow_exit_as_root] = false
+    ::Instana.tracer.clear!
+
     with_corrupted_frame(trace_id: 'aaa111', span_id: 'bbb222') do
       # Reproduce the skip_instrumentation? logic from net-http.rb line 70-73.
       # `started?` is an instance method of Net::HTTP and is not testable here
