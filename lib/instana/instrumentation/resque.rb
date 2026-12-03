@@ -21,10 +21,10 @@ module Instana
             client = ::Resque.redis
             client = client.redis if client.respond_to?(:redis)
 
-            host, port = if client.respond_to?(:config) && client.config.respond_to?(:host) && client.config.respond_to?(:port)
-                           [client.config.host, client.config.port]
-                         elsif client.respond_to?(:connection)
+            host, port = if client.respond_to?(:connection)
                            [client.connection[:host], client.connection[:port]]
+                         elsif client.respond_to?(:config) && client.config.respond_to?(:host) && client.config.respond_to?(:port)
+                           [client.config.host, client.config.port]
                          elsif client.respond_to?(:client) && client.client.respond_to?(:options)
                            [client.client.options[:host], client.client.options[:port]]
                          end
@@ -91,10 +91,10 @@ module Instana
             client = ::Resque.redis
             client = client.redis if client.respond_to?(:redis)
 
-            host, port = if client.respond_to?(:config) && client.config.respond_to?(:host) && client.config.respond_to?(:port)
-                           [client.config.host, client.config.port]
-                         elsif client.respond_to?(:connection)
+            host, port = if client.respond_to?(:connection)
                            [client.connection[:host], client.connection[:port]]
+                         elsif client.respond_to?(:config) && client.config.respond_to?(:host) && client.config.respond_to?(:port)
+                           [client.config.host, client.config.port]
                          elsif client.respond_to?(:client) && client.client.respond_to?(:options)
                            [client.client.options[:host], client.client.options[:port]]
                          end
