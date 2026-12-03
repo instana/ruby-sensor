@@ -153,11 +153,7 @@ module Instana
 
           # Attempt to extract gRPC status string from error message
           error_msg = rpc_data[:error].to_s
-          GRPC_STATUS_CODE_NAMES.each do |name|
-            return name if error_msg.include?(name)
-          end
-
-          'UNKNOWN'
+          GRPC_STATUS_CODE_NAMES.find { |name| error_msg.include?(name) } || 'UNKNOWN'
         end
       end
     end
