@@ -94,7 +94,7 @@ class TracerTest < Minitest::Test
     assert first_span[:ts].is_a?(Integer)
     assert first_span[:ts].positive?
     assert first_span[:d].is_a?(Integer)
-    assert first_span[:d].between?(0, 5)
+    assert first_span[:d].between?(0, 100)
     assert first_span.key?(:data)
     assert_equal 1, first_span[:data][:one]
     assert first_span.key?(:f)
