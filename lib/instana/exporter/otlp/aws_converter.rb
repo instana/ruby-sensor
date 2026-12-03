@@ -186,7 +186,9 @@ module Instana
 
           trigger = LAMBDA_TRIGGER_MAP[lambda_data[:trigger].to_s] || 'other' if lambda_data[:trigger]
           add_attribute(attributes, OpenTelemetry::SemConv::Incubating::FAAS::FAAS_TRIGGER, trigger)
-          add_attribute(attributes, OpenTelemetry::SemConv::Incubating::FAAS::FAAS_INVOCATION_ID, lambda_data[:reqId])
+          # Literal key: the semconv gem constant is 'faas.invocation_id' before 1.45 and
+          # 'faas.invocation.id' after, so pin the current spec name for stable output.
+          add_attribute(attributes, 'faas.invocation.id', lambda_data[:reqId])
           if lambda_data.key?(:coldStart)
             cold_start = lambda_data[:coldStart].to_s == 'true' || lambda_data[:coldStart] == true
             add_attribute(attributes, OpenTelemetry::SemConv::Incubating::FAAS::FAAS_COLDSTART, cold_start)

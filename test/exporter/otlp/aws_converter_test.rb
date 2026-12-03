@@ -347,7 +347,7 @@ class AwsConverterTest < Minitest::Test # rubocop:disable Metrics/ClassLength
     assert_equal 'http', attrs['faas.trigger']
     assert_equal 'my-function', attrs['faas.name']
     assert_equal '1', attrs['faas.version']
-    assert_equal 'req-12345', attrs['faas.invocation_id']
+    assert_equal 'req-12345', attrs['faas.invocation.id']
     assert_equal true, attrs['faas.coldstart']
     assert_equal 'aws', attrs['cloud.provider']
     assert_equal 'aws_lambda', attrs['cloud.platform']
