@@ -52,9 +52,9 @@ module Instana
         when :sdk
           candidate[:data][:sdk][:name] == name
         when name
-          return span
+          true
         else
-          next # not the span we are looking for
+          false # not the span we are looking for
         end
       end
       raise StandardError, "Span (#{name}) not found" unless span

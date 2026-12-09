@@ -59,7 +59,7 @@ module Instana
             convert_job_attributes(attributes, span[:'resque-worker'] || span[:data]&.[](:'resque-worker'), 'resque', 'process', 'process')
           when 'activejob'
             convert_activejob_attributes(attributes, span[:activejob] || span[:data]&.[](:activejob))
-          else # rubocop:disable Style/EmptyElse
+          else
             nil
           end
 
