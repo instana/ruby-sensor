@@ -22,7 +22,7 @@ class GrpcTest < Minitest::Test # rubocop:disable Metrics/ClassLength
 
     if error
       assert_equal true, data[:rpc][:error]
-      assert data[:log][:message].include?("2:RuntimeError: #{error}")
+      assert data[:log][:message].include?("2:StandardError: #{error}")
     end
   end
 

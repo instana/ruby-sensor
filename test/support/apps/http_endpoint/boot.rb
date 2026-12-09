@@ -22,7 +22,7 @@ Thread.new do
     end
     # Returns any status code supplied as the last path segment, e.g. /status/401
     map "/status" do
-      run Proc.new { |_env|
+      run Proc.new { |env|
         code = env['PATH_INFO'].split('/').last.to_i
         code = 200 if code < 100 || code > 599
         [code, {"Content-Type" => "application/json"}, ["[\"status\",#{code}]"]]
