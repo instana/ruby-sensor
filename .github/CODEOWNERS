@@ -1,0 +1,13 @@
+# Each line is a file pattern followed by one or more owners.
+
+# These owners will be the default owners for everything in
+# the repo.
+# Unless a later match takes precedence, @eng-python will be
+# requested for review when someone opens a pull request.
+* @instana/eng-ruby
+
+# Order is important; the last matching pattern takes the most
+# precedence.
+/.github/CODEOWNERS @pvital @arjun-rajappa
+/.hashicorp/vault-radar/ignore.yaml @pvital @arjun-rajappa
+
